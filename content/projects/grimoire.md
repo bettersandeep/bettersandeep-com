@@ -10,7 +10,7 @@ Grimoire is a plugin for [Hermes Agent](https://github.com/NousResearch/hermes-a
 Ask Hermes about your data files, and get answers that are fast, cheap and checked.
 Every number has a receipt.
 
-[View on GitHub](https://github.com/bettersandeep/grimoire) - open source, AGPL-3.0 license.
+[View on GitHub](https://github.com/bettersandeep/grimoire) - open source, MIT license.
 
 ## Why I made it
 
