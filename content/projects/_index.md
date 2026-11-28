@@ -1,6 +1,22 @@
 +++
 title = "Side Projects"
-description = "Things I build outside work: macOS utilities, AI agent tools and a game."
+description = "Things I build outside work: macOS utilities, AI agent tools, a SQL engine and a game."
+
+[[projects]]
+name = "lekha"
+image = "images/projects/lekha.webp"
+alt = "lekha live page: a SQL box with its result, and a map of 9,644 of 10,012 SQLite test queries passing"
+summary = "A small SQL engine in Rust that gives the same answers as SQLite. AI coding agents write it, SQLite's own test suite scores it, and Qodo reviews every change. It runs in your browser and on a Raspberry Pi."
+stack = ["Rust", "WebAssembly", "Qodo"]
+repo = "https://github.com/bettersandeep/lekha"
+
+[[projects]]
+name = "yantra"
+image = "images/projects/yantra.webp"
+alt = "yantra referee output in a terminal, finding a removed assertion and a deleted test"
+summary = "A factory that makes software factories. A spec and a test suite go in. Failing tests become tickets, coding agents make them pass, Qodo reviews each pull request, and a referee catches weakened tests before a merge."
+stack = ["Go", "GitHub", "Qodo"]
+repo = "https://github.com/bettersandeep/yantra"
 
 [[projects]]
 name = "Grimoire"
