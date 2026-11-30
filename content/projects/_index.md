@@ -5,8 +5,8 @@ description = "Things I build outside work: macOS utilities, AI agent tools, a S
 [[projects]]
 name = "lekha"
 image = "images/projects/lekha.webp"
-alt = "lekha live page: a SQL box with its result, and a map of 9,644 of 10,012 SQLite test queries passing"
-summary = "A small SQL engine in Rust that gives the same answers as SQLite. AI coding agents write it, SQLite's own test suite scores it, and Qodo reviews every change. It runs in your browser and on a Raspberry Pi."
+alt = "lekha live page: a SQL script that makes a table and selects from it, with the Run and Ask the Pi buttons"
+summary = "A small SQL database in Rust that gives the same answers as SQLite: tables, joins, WHERE, CASE, real numbers and aggregates. AI coding agents write it, SQLite's own test suite scores it, and Qodo reviews every change. Try it in your browser or on my Raspberry Pi."
 stack = ["Rust", "WebAssembly", "Qodo"]
 repo = "https://github.com/bettersandeep/lekha"
 
