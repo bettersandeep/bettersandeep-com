@@ -17,6 +17,11 @@
   border: 1px solid $alt-bg-color;
   border-radius: 0.8rem;
   overflow: hidden;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
 
   .project-shot img {
     display: block;

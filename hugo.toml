@@ -10,6 +10,8 @@ hideColorSchemeToggle = false
 HeadTitle = "Sandeep Singh's personal website"
 since = "1998"
 info = "A backend engineer with interest in infra, data and systems based out of Bengaluru, India"
+description = "Personal website of Sandeep Singh, a backend engineer in Bengaluru working on infra, data, systems and open-source side projects."
+keywords = "Sandeep Singh, bettersandeep, backend engineer, infra, data, systems, Rust, DuckDB, Hugo"
 avatarURL = "images/avatar.png"
 customSCSS = ["scss/typography.scss", "scss/projects.scss"]
 
@@ -27,7 +29,7 @@ customSCSS = ["scss/typography.scss", "scss/projects.scss"]
   name = "Twitter"
   icon = "fa-brands fa-x-twitter fa-2x"
   weight = 3
-  url = "https://twitter.com/bettersandeep/"
+  url = "https://x.com/bettersandeep"
 [[params.social]]
   name = "Linkedin"
   icon = "fa-brands fa-linkedin fa-2x"
