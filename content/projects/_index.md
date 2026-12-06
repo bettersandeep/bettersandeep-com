@@ -9,6 +9,7 @@ alt = "lekha live page: a SQL script with GROUP BY, Run in your browser and Run 
 summary = "A small SQL database in Rust that matches SQLite on 98.31% of SQLite's 5.9M test records, with 0 wrong answers on 16,000 random queries. Supports tables, indexes, joins, subqueries and transactions. Written by AI agents, reviewed by Qodo, and live in WebAssembly or on my Raspberry Pi 5."
 stack = ["Rust", "WebAssembly", "Qodo"]
 repo = "https://github.com/bettersandeep/lekha"
+page = "projects/lekha/"
 links = [
   { label = "Try in browser", url = "https://bettersandeep.github.io/lekha/" },
   { label = "Run on Pi", url = "https://lekha.bettersandeep.com/" },
