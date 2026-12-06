@@ -12,6 +12,7 @@ since = "1998"
 info = "A backend engineer with interest in infra, data and systems based out of Bengaluru, India"
 description = "Personal website of Sandeep Singh, a backend engineer in Bengaluru working on infra, data, systems and open-source side projects."
 keywords = "Sandeep Singh, bettersandeep, backend engineer, infra, data, systems, Rust, DuckDB, Hugo"
+images = ["images/og-card.png"]
 avatarURL = "images/avatar.png"
 customSCSS = ["scss/typography.scss", "scss/projects.scss"]
 

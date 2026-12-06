@@ -11,21 +11,21 @@
     {{ .Content }}
     <div class="projects">
       {{ range $i, $p := .Params.projects }}
-        {{ $href := $p.repo }}{{ with $p.page }}{{ $href = relURL . }}{{ end }}
+        {{ $href := $p.repo }}{{ $isExternal := true }}{{ with $p.page }}{{ $href = relURL . }}{{ $isExternal = false }}{{ end }}
         <article class="project">
-          <a href="{{ $href }}" class="project-shot">
+          <a href="{{ $href }}" class="project-shot"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>
             <img src="{{ $p.image | relURL }}" alt="{{ $p.alt }}" width="960" height="600"{{ if ge $i 2 }} loading="lazy"{{ end }}>
           </a>
           <div class="project-body">
-            <h2><a href="{{ $href }}">{{ $p.name }}</a></h2>
+            <h2><a href="{{ $href }}"{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $p.name }}</a></h2>
             <p>{{ $p.summary }}</p>
             <ul class="project-stack">
               {{ range $p.stack }}<li>{{ . }}</li>{{ end }}
             </ul>
             <div class="project-links">
               {{ with $p.page }}<a class="project-link" href="{{ . | relURL }}">Read more</a>{{ end }}
-              {{ range $p.links }}<a class="project-link" href="{{ .url }}">{{ .label }}</a>{{ end }}
-              <a class="project-link" href="{{ $p.repo }}">
+              {{ range $p.links }}<a class="project-link" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }} <i class="fa-solid fa-arrow-up-right-from-square fa-xs" aria-hidden="true"></i></a>{{ end }}
+              <a class="project-link" href="{{ $p.repo }}" target="_blank" rel="noopener noreferrer">
                 <i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub
               </a>
             </div>
