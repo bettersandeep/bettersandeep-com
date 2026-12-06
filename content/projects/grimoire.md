@@ -6,11 +6,11 @@ images = ["images/projects/grimoire/banner.webp"]
 
 ![Grimoire, a Hermes Agent plugin: every number in the answer has a receipt.](/images/projects/grimoire/banner.webp)
 
-Grimoire is a plugin for [Hermes Agent](https://github.com/NousResearch/hermes-agent).
+Grimoire is a plugin for [Hermes Agent](https://github.com/NousResearch/hermes-agent), listed in the official Hermes plugin catalog.
 Ask Hermes about your data files, and get answers that are fast, cheap and checked.
 Every number has a receipt.
 
-[View on GitHub](https://github.com/bettersandeep/grimoire) - open source, MIT license.
+[View on GitHub](https://github.com/bettersandeep/grimoire) - open source, MIT license (v0.30.0).
 
 ## Why I made it
 
@@ -30,14 +30,14 @@ After each reply, Grimoire checks every number against the query results.
 - **Study your data with 0 tokens:** a Data page in Hermes Desktop with charts, pivots, drill-down and a health score for each file.
 - **Learn as you go:** learning mode shows how each answer was made, step by step, in plain words or SQL.
 
-It works with CSV, TSV, JSON, NDJSON, Parquet and SQLite files.
+It works with CSV, TSV, JSON, NDJSON (including `.gz` and `.zst`), Parquet and SQLite files.
 It can also read a folder or a pattern such as `sales_*.csv` as one table.
 
 ## Every number has a receipt
 
 Each answer cites its query, like `[q3]`.
-Under the answer, Grimoire adds a check line.
-It tells you which numbers trace to a query, which numbers have no source, which rows a filter left out, and common mistakes in the data, such as one region spelled three ways.
+Under each answer about your data, Grimoire adds a check line (non-data replies stay untouched).
+It tells you which numbers trace to a cited query, which numbers have no source, whether a number was placed next to the wrong row label or written with the wrong sign, which rows a filter left out, and common mistakes in the data, such as one region spelled three ways.
 
 ![A chat answer with the Grimoire check under it: all 7 numbers trace, and a warning that one region is spelled three ways.](/images/projects/grimoire/chat-check.webp)
 
@@ -78,6 +78,10 @@ In the full benchmark, Grimoire got 132 of 132 answers correct on 3 models, and 
 Grimoire is 5x to 19x faster on large CSV files, and 1.2x to 2.5x faster on Parquet.
 See [all benchmark results](https://github.com/bettersandeep/grimoire/blob/main/bench/RESULTS.md).
 
+In **v0.30.0**, local attach, profiling and reply verification were sped up 2× to 8× across CSV, Parquet, JSONL and SQLite (and 780× faster reply verification) with 100% output parity:
+
+![Grimoire v0.30.0 engine and verification speedups compared to v0.29.0: 2.3x faster wide CSV attach, 2.8x faster Parquet attach and profile, 3.0x faster SQLite profile, 7.3x faster data-quality issues check, and 780x faster reply verification.](/images/projects/grimoire/engine-perf.webp)
+
 ## Reports
 
 `/grimoire report` saves an HTML report with every number, the SQL behind it, the right chart for each result and the caveats.
@@ -88,9 +92,9 @@ You can send it to people who do not use Hermes.
 ## Safe by default
 
 - Grimoire reads only the files you or the model name, and never changes them.
-- It refuses private folders such as `~/.ssh` and `~/.aws`.
-- It makes no network calls. DuckDB runs with file access, network access and extensions locked.
-- The model can run only one SELECT statement per query.
+- It refuses Hermes' own profile folders (settings, sessions, memory, credentials), `.env` files, and private folders such as `~/.ssh` and `~/.aws`, including wildcard glob patterns, and re-checks on rebuild.
+- No network calls, shell commands, background processes, credentials or telemetry. DuckDB runs with file access, network access and extensions locked.
+- The model can run only one SELECT statement per query, validated by DuckDB's own parser.
 
 ## Try it
 

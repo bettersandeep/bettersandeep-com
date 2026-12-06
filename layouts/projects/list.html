@@ -10,21 +10,22 @@
     </header>
     {{ .Content }}
     <div class="projects">
-      {{ range .Params.projects }}
-        {{ $href := .repo }}{{ with .page }}{{ $href = relURL . }}{{ end }}
+      {{ range $i, $p := .Params.projects }}
+        {{ $href := $p.repo }}{{ with $p.page }}{{ $href = relURL . }}{{ end }}
         <article class="project">
           <a href="{{ $href }}" class="project-shot">
-            <img src="{{ .image | relURL }}" alt="{{ .alt }}" width="960" height="600" loading="lazy">
+            <img src="{{ $p.image | relURL }}" alt="{{ $p.alt }}" width="960" height="600"{{ if ge $i 2 }} loading="lazy"{{ end }}>
           </a>
           <div class="project-body">
-            <h2><a href="{{ $href }}">{{ .name }}</a></h2>
-            <p>{{ .summary }}</p>
+            <h2><a href="{{ $href }}">{{ $p.name }}</a></h2>
+            <p>{{ $p.summary }}</p>
             <ul class="project-stack">
-              {{ range .stack }}<li>{{ . }}</li>{{ end }}
+              {{ range $p.stack }}<li>{{ . }}</li>{{ end }}
             </ul>
             <div class="project-links">
-              {{ with .page }}<a class="project-link" href="{{ . | relURL }}">Read more</a>{{ end }}
-              <a class="project-link" href="{{ .repo }}">
+              {{ with $p.page }}<a class="project-link" href="{{ . | relURL }}">Read more</a>{{ end }}
+              {{ range $p.links }}<a class="project-link" href="{{ .url }}">{{ .label }}</a>{{ end }}
+              <a class="project-link" href="{{ $p.repo }}">
                 <i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub
               </a>
             </div>
